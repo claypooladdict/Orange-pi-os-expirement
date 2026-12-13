@@ -1,0 +1,21 @@
+name: Build Orange Pi Lite Image
+
+on:
+  workflow_dispatch: # Lets you trigger the build manually with a button click
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Armbian Image
+        uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: "orangepilite"
+          armbian_release: "trixie"      # Or "bookworm" / "noble"
+          armbian_target: "build"        # Builds a full bootable OS image
+          armbian_ui: "minimal"          # Or "server" / "xfce"
+          armbian_runner_clean: "yes"    # Prevents GitHub runner from running out of disk space
